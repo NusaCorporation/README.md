@@ -1,0 +1,113 @@
+📄 README.md
+# 🌍 NusaPay — Web3/DeFi Payments for Indonesia
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![CI](https://github.com/NusaCorporation/nusapay/actions/workflows/ci.yml/badge.svg)
+[![Coverage](https://img.shields.io/codecov/c/github/NusaCorporation/nusapay)]()
+[![Join Telegram](https://img.shields.io/badge/Telegram-Community-blue?logo=telegram)](https://t.me/nusapay) (soon)
+
+---
+
+**NusaPay** is a next-generation **Web3 payment network** built from Indonesia 🇮🇩.  
+Our mission is to enable **fast, low-cost, and secure transactions** for millions of users, merchants, and MSMEs.  
+Powered by **$NUSA** token.  
+
+> Currently in **Closed Beta** 🔒 — early adopters & partners onboarded.
+
+---
+
+## ✨ Features
+- ⚡ **Escrow-based payments** (secure transfers with unlock & refund logic)  
+- 💸 **Microtransactions** support  
+- 🔒 **DeFi-ready architecture** (staking, liquidity, on-chain settlement)  
+- 📲 Integration with **MetaMask / WalletConnect**  
+- 🛠 SDK & API for developers  
+
+---
+
+## 📖 Documentation
+- [Whitepaper & Docs (GitBook)](https://nusapay-1.gitbook.io/nusapay-docs/)  
+- [Roadmap](./ROADMAP.md)  
+- [Security Policy](./SECURITY.md)  
+
+---
+
+## 🛠 Installation
+
+Clone repo & install dependencies:
+```bash
+git clone https://github.com/NusaCorporation/nusapay.git
+cd nusapay
+npm install
+
+
+Compile contracts:
+
+npm run build
+
+
+Run tests:
+
+npm test
+
+
+Deploy locally:
+
+npm run deploy:local
+
+🔗 Example Usage (TypeScript)
+import { ethers } from "ethers";
+import escrowAbi from "../artifacts/contracts/NusaPayEscrow.sol/NusaPayEscrow.json";
+
+const provider = new ethers.JsonRpcProvider(process.env.RPC!);
+const wallet   = new ethers.Wallet(process.env.PRIVATE_KEY!, provider);
+
+const escrow = new ethers.Contract(process.env.ESCROW_ADDRESS!, escrowAbi.abi, wallet);
+
+async function pay() {
+  const tx = await escrow.createPayment("0xRecipient...", ethers.parseEther("1.0"));
+  console.log("Tx sent:", tx.hash);
+}
+pay();
+
+🧪 Tests
+
+Written with Hardhat + TypeScript + Chai
+
+Includes escrow lifecycle: create → claim → refund → edge cases
+
+CI runs automatically via GitHub Actions ✅
+
+🛡 Security
+
+Contracts follow OpenZeppelin standards
+
+Code is paused by default with emergency stop (Pausable)
+
+Audit planned Q4 2025 — reports will be published in /audits
+
+If you discover a vulnerability → please check SECURITY.md
+.
+
+📅 Roadmap (short)
+
+Q3 2025 → Closed Beta launch, escrow + payments
+
+Q4 2025 → Tokenomics reveal + staking module
+
+Q1 2026 → Merchant onboarding + mobile wallet beta
+
+Q2 2026 → Expansion to Southeast Asia
+
+🤝 Contributing
+
+We welcome contributions!
+
+Fork this repo
+
+Create a new branch (feature/x)
+
+Open a PR
+
+See CONTRIBUTING.md
+ for details.
